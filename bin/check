@@ -1,0 +1,5 @@
+#!/bin/sh -e
+CDPATH= cd "$(dirname "$0")/.."
+
+uv run ty check
+uv run ruff check

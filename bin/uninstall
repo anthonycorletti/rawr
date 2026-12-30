@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+CDPATH= cd "$(dirname "$0")/.."
+
+command -v uv >/dev/null || { echo "Install uv first: https://docs.astral.sh/uv/" >&2; exit 1; }
+command -v rex >/dev/null || { echo "Install the Rex CLI first." >&2; exit 1; }
+
+uv run --locked python -E -m rawr.install "$(command -v rex)" --uninstall
